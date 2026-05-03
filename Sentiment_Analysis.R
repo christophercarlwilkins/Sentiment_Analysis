@@ -13,7 +13,7 @@
 # -----------------------------------------------------------------------------
 
 required_pkgs <- c(
-  "tidyverse", "tidytext", "textdata",
+  "tidyverse", "tidytext", 
   "tigris", "sf", "tmaptools",
   "shiny", "shinydashboard", "plotly", "DT", "leaflet",
   "scales", "ggtext", "glue", "janitor"
@@ -25,7 +25,7 @@ new_pkgs <- required_pkgs[!required_pkgs %in% installed.packages()[, "Package"]]
 
 library(tidyverse)
 library(tidytext)
-library(textdata)
+#library(textdata)
 library(tigris)
 library(sf)
 library(tmaptools)
@@ -120,9 +120,9 @@ tokens <- combined %>%
   anti_join(stop_words, by = "word") %>%
   filter(!str_detect(word, "^[0-9]+$"), nchar(word) > 2)
 
-lex_afinn <- get_sentiments("afinn")   # numeric  –5 → +5
-lex_bing  <- get_sentiments("bing")    # positive / negative
-lex_nrc   <- get_sentiments("nrc")     # 8 emotions + positive/negative
+lex_afinn <- read_csv("lexicon_afinn.csv", show_col_types = FALSE)
+lex_bing  <- read_csv("lexicon_bing.csv",  show_col_types = FALSE)
+lex_nrc   <- read_csv("lexicon_nrc.csv",   show_col_types = FALSE)
 
 
 # -----------------------------------------------------------------------------

@@ -13,7 +13,7 @@
 # -----------------------------------------------------------------------------
 
 required_pkgs <- c(
-  "tidyverse", "tidytext",
+  "tidyverse", "tidytext", 
   "tigris", "sf", "tmaptools",
   "shiny", "shinydashboard", "plotly", "DT", "leaflet",
   "scales", "ggtext", "glue", "janitor"
@@ -25,7 +25,7 @@ new_pkgs <- required_pkgs[!required_pkgs %in% installed.packages()[, "Package"]]
 
 library(tidyverse)
 library(tidytext)
-# library(textdata)
+#library(textdata)
 library(tigris)
 library(sf)
 library(tmaptools)
@@ -1075,7 +1075,3 @@ server <- function(input, output, session) {
 
 shinyApp(ui = ui, server = server)
 
-rsconnect::setAccountInfo(name='wvswzk-christopher-wilkins', token='C3DA6CAD71D1772B2BB42E07F625A255', secret='MB6/4oR49SAVCFuD01fZv3YiHjZAotCocq7mlnPG')
-
-rsconnect::deployApp()
-2
