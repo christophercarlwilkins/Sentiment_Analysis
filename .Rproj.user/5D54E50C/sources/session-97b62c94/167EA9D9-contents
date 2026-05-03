@@ -120,9 +120,9 @@ tokens <- combined %>%
   anti_join(stop_words, by = "word") %>%
   filter(!str_detect(word, "^[0-9]+$"), nchar(word) > 2)
 
-lex_afinn <- get_sentiments("afinn")   # numeric  –5 → +5
-lex_bing  <- get_sentiments("bing")    # positive / negative
-lex_nrc   <- get_sentiments("nrc")     # 8 emotions + positive/negative
+lex_afinn <- read_csv("lexicon_afinn.csv", show_col_types = FALSE)
+lex_bing  <- read_csv("lexicon_bing.csv",  show_col_types = FALSE)
+lex_nrc   <- read_csv("lexicon_nrc.csv",   show_col_types = FALSE)
 
 
 # -----------------------------------------------------------------------------
@@ -1075,3 +1075,6 @@ server <- function(input, output, session) {
 
 shinyApp(ui = ui, server = server)
 
+rsconnect::setAccountInfo(name='wvswzk-christopher-wilkins', token='C3DA6CAD71D1772B2BB42E07F625A255', secret='MB6/4oR49SAVCFuD01fZv3YiHjZAotCocq7mlnPG')
+
+rsconnect::deployApp()
